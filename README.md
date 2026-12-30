@@ -1,6 +1,8 @@
 # FileSure Company Search Project
 
-**Backend Status:** **Completed (for now)** — verified locally (`28/28` pytest, `17/17` ranking eval, `compileall`/import/path/dependency checks passing). Frontend integration will be handled separately.
+**Live Demo:** [https://file-sure-company-search-project.vercel.app/](https://file-sure-company-search-project.vercel.app/)
+
+**Status:** Backend verified locally (`28/28` pytest, `17/17` ranking eval, `MRR = 1.0`). Frontend deployed on **Vercel** (`frontend/`), backend configured for Docker deployment on **Render** (`render.yaml`).
 
 Production-oriented company search engine backend for **filesure.in**, built for CAs, lawyers, and business owners to search and rank Indian companies by **current name**, **old name**, **misspelled/phonetic name**, or **company number (CIN)**.
 
@@ -94,7 +96,13 @@ backend/
 - [x] **Step 5 — Container & CI Atomic Artifact Switch:** Multi-stage non-root `Dockerfile`, CI rebuild + versioned `manifest.json` workflow template.
 - [x] **Backend Verification:** `compileall`, module imports, dependencies, paths, active `.db` artifact, and direct `backend/scripts/` execution verified.
 
-> **Deferred / Optional Follow-Ups:** Pure-Python fuzzy reranker latency optimization (short-circuiting broad channels on exact CIN hits / precomputing trigrams) and frontend integration are intentionally held for later work.
+> **Deployment:** Frontend is live on Vercel at [https://file-sure-company-search-project.vercel.app/](https://file-sure-company-search-project.vercel.app/). Backend runs as a read-only Docker container on Render (`render.yaml` + `backend/Dockerfile`) with the versioned SQLite index baked into `/app/artifacts` at build time.
+>
+> **Required Environment Variables:**
+> - **Vercel (`frontend/`):** `VITE_API_BASE_URL` — your Render backend URL (no trailing slash).
+> - **Render:** `FILESURE_CORS_ORIGINS` — `https://file-sure-company-search-project.vercel.app` (no trailing slash).
+
+> **Deferred / Optional Follow-Ups:** Pure-Python fuzzy reranker latency optimization (short-circuiting broad channels on exact CIN hits / precomputing trigrams).
 
 ## Quick Start Commands
 
