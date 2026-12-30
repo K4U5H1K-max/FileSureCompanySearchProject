@@ -1,0 +1,112 @@
+:root {
+  /* Light mode (default): Ivory white, non-zero blacks, orange */
+  --ivory: #faf9f5;
+  --ivory-surface: #f2efe8;
+  --ivory-elevated: #fffdf8;
+
+  --ink-900: #151513;
+  --ink-800: #22221f;
+  --ink-700: #3a3934;
+  --ink-500: #5c5a52;
+  --ink-border: #d7d2c6;
+  --ink-border-strong: #262521;
+
+  --surface-glass: rgba(255, 253, 248, 0.88);
+  --surface-list: rgba(255, 253, 248, 0.76);
+  --surface-row-hover: rgba(255, 253, 248, 0.92);
+  --surface-map: rgba(255, 253, 248, 0.92);
+  --surface-header: rgba(250, 249, 245, 0.88);
+  --hairline: rgba(38, 37, 33, 0.13);
+  --hairline-strong: rgba(21, 21, 19, 0.24);
+  --chip-bg: rgba(255, 253, 248, 0.72);
+  --subtle-btn-bg: rgba(21, 21, 19, 0.06);
+
+  --orange-500: #e85d04;
+  --orange-600: #c84f00;
+  --orange-100: #fff0e5;
+  --orange-200: #ffd4b8;
+
+  /* Semantic tones for status badges */
+  --tone-positive-bg: #eef4ec;
+  --tone-positive-fg: #1f4d28;
+  --tone-info-bg: #eceff4;
+  --tone-info-fg: #1f3352;
+  --tone-warning-bg: #fff3e0;
+  --tone-warning-fg: #7a4200;
+  --tone-danger-bg: #f8ecec;
+  --tone-danger-fg: #722020;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink-900);
+  background-color: var(--ivory);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Dark mode: Non-zero charcoal blacks, ivory text, luminescent orange */
+  --ivory: #11110f;
+  --ivory-surface: #181815;
+  --ivory-elevated: #20201c;
+
+  --ink-900: #faf9f5;
+  --ink-800: #ebe8de;
+  --ink-700: #cbc6b8;
+  --ink-500: #9b9689;
+  --ink-border: #33322c;
+  --ink-border-strong: #6e6a5f;
+
+  --surface-glass: rgba(28, 28, 24, 0.86);
+  --surface-list: rgba(26, 26, 22, 0.78);
+  --surface-row-hover: rgba(38, 38, 32, 0.92);
+  --surface-map: rgba(28, 28, 24, 0.92);
+  --surface-header: rgba(17, 17, 15, 0.86);
+  --hairline: rgba(250, 249, 245, 0.12);
+  --hairline-strong: rgba(250, 249, 245, 0.24);
+  --chip-bg: rgba(34, 34, 29, 0.78);
+  --subtle-btn-bg: rgba(250, 249, 245, 0.1);
+
+  --orange-500: #ff7a29;
+  --orange-600: #ff9452;
+  --orange-100: rgba(255, 122, 41, 0.14);
+  --orange-200: rgba(255, 122, 41, 0.34);
+
+  --tone-positive-bg: rgba(74, 158, 92, 0.18);
+  --tone-positive-fg: #a4dfb0;
+  --tone-info-bg: rgba(100, 140, 200, 0.18);
+  --tone-info-fg: #b4ccf2;
+  --tone-warning-bg: rgba(255, 168, 60, 0.18);
+  --tone-warning-fg: #ffd08d;
+  --tone-danger-bg: rgba(220, 90, 90, 0.18);
+  --tone-danger-fg: #f3aaaa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ink-900);
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
