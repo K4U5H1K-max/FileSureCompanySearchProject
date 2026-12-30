@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: filesure-search-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeploy: true
+    envVars:
+      - key: FILESURE_ARTIFACTS_DIR
+        value: /app/artifacts
+      - key: FILESURE_RATE_LIMIT_PER_MIN
+        value: "120"
+      # Set this in the Render dashboard to your Vercel URL (no trailing slash),
+      # e.g. https://your-project.vercel.app (comma-separated for multiple origins).
+      - key: FILESURE_CORS_ORIGINS
+        sync: false

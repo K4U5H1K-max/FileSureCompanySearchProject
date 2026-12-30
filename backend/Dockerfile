@@ -30,7 +30,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     FILESURE_ARTIFACTS_DIR=/app/artifacts \
     FILESURE_RATE_LIMIT_PER_MIN=120 \
-    FILESURE_CORS_ORIGINS=*
+    FILESURE_CORS_ORIGINS=* \
+    PORT=8000
 
 # Non-root runtime user
 RUN groupadd --system filesure && useradd --system --gid filesure --no-create-home filesure
@@ -38,7 +39,7 @@ RUN groupadd --system filesure && useradd --system --gid filesure --no-create-ho
 WORKDIR /app
 
 COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --no-cache-dir fastapi uvicorn[standard] pydantic pydantic-settings \
+RUN pip install --no-cache-dir -r backend/requirements.txt \
     && rm -f backend/requirements.txt
 
 COPY --chown=root:root backend/app ./backend/app
@@ -51,6 +52,6 @@ USER filesure
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"
+    CMD python -c "import os, urllib.request; port = os.environ.get('PORT', '8000'); urllib.request.urlopen(f'http://127.0.0.1:{port}/ready', timeout=3)"
 
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
